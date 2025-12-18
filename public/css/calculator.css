@@ -1,0 +1,705 @@
+/**
+ * Calculator Application Styles
+ * Extracted from monolithic HTML file for better organization
+ */
+
+/* Tab Navigation Styles */
+.tab-active { 
+    background-color: #2563eb; 
+    color: white; 
+}
+
+.dark .tab-active { 
+    background-color: #3b82f6; 
+    color: white; 
+}
+
+.tab-inactive { 
+    background-color: white; 
+    color: #374151; 
+}
+
+.dark .tab-inactive { 
+    background-color: #374151; 
+    color: #d1d5db; 
+}
+
+.tab-inactive:hover { 
+    background-color: #f9fafb; 
+}
+
+.dark .tab-inactive:hover { 
+    background-color: #4b5563; 
+}
+
+/* Table Row Hover Effects */
+.loan-row:hover { 
+    background-color: #f9fafb; 
+    cursor: pointer; 
+}
+
+.dark .loan-row:hover { 
+    background-color: #374151; 
+}
+
+.loan-row.selected { 
+    background-color: #dbeafe; 
+}
+
+.dark .loan-row.selected { 
+    background-color: #1e3a8a; 
+}
+
+.user-row:hover { 
+    background-color: #f9fafb; 
+}
+
+.dark .user-row:hover { 
+    background-color: #374151; 
+}
+
+/* Modal Styles */
+.modal { 
+    position: fixed; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.5); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1000; 
+    overflow-y: auto; 
+    transition: opacity 0.3s ease-in-out; 
+}
+
+.modal.hidden { 
+    opacity: 0; 
+    pointer-events: none; 
+}
+
+.modal-content { 
+    background-color: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    text-align: left; 
+    width: 90%; 
+    max-width: 500px; 
+    max-height: 90vh; 
+    overflow-y: auto; 
+    transform: scale(0.95); 
+    transition: transform 0.3s ease-in-out; 
+}
+
+.dark .modal-content { 
+    background-color: #1f2937; 
+    color: #d1d5db; 
+}
+
+.modal:not(.hidden) .modal-content { 
+    transform: scale(1); 
+}
+
+/* Message Area Styles */
+.message-area { 
+    position: fixed; 
+    top: 20px; 
+    right: 20px; 
+    background-color: #4ade80; 
+    color: white; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+    z-index: 1001; 
+    display: none; 
+    opacity: 0; 
+    transition: opacity 0.3s ease-in-out; 
+}
+
+.dark .message-area { 
+    color: #e5e7eb; 
+}
+
+.message-area.show { 
+    display: block; 
+    opacity: 1;
+}
+
+.message-area.error { 
+    background-color: #f87171; 
+}
+
+.dark .message-area.error { 
+    background-color: #ef4444; 
+}
+
+.message-area.info { 
+    background-color: #60a5fa; 
+}
+
+.dark .message-area.info { 
+    background-color: #3b82f6; 
+}
+
+/* Status Indicator Styles */
+.paid-indicator { 
+    display: inline-block; 
+    padding: 0.1rem 0.5rem; 
+    border-radius: 0.25rem; 
+    font-size: 0.75rem; 
+    font-weight: 500; 
+}
+
+.paid-indicator-paid { 
+    background-color: #10b981; 
+    color: #ffffff; 
+}
+
+.dark .paid-indicator-paid { 
+    background-color: #10b981; 
+    color: #ffffff; 
+}
+
+.paid-indicator-unpaid { 
+    background-color: #fee2e2; 
+    color: #991b1b; 
+}
+
+.dark .paid-indicator-unpaid { 
+    background-color: #7f1d1d; 
+    color: #fecaca; 
+}
+
+.paid-indicator-refinanced { 
+    background-color: #f97316; 
+    color: #ffffff; 
+}
+
+.dark .paid-indicator-refinanced { 
+    background-color: #f97316; 
+    color: #ffffff; 
+}
+
+.paid-indicator-active { 
+    background-color: #3b82f6; 
+    color: #ffffff; 
+}
+
+.dark .paid-indicator-active { 
+    background-color: #3b82f6; 
+    color: #ffffff; 
+}
+
+.paid-indicator-defaulted { 
+    background-color: #ef4444; 
+    color: #ffffff; 
+}
+
+.dark .paid-indicator-defaulted { 
+    background-color: #ef4444; 
+    color: #ffffff; 
+}
+
+/* Refinance Information Styles */
+.refinance-info { 
+    font-size: 0.8rem; 
+    color: #4f46e5; 
+    margin-top: 2px; 
+}
+
+.dark .refinance-info { 
+    color: #a5b4fc; 
+}
+
+.refinance-info a { 
+    text-decoration: underline; 
+    cursor: pointer;
+}
+
+.refinance-info a:hover { 
+    color: #312e81; 
+}
+
+.dark .refinance-info a:hover { 
+    color: #818cf8; 
+}
+
+/* Dark Mode Prose Styles */
+.dark .prose { 
+    color: #d1d5db; 
+}
+
+.dark .prose h1, 
+.dark .prose h2, 
+.dark .prose h3, 
+.dark .prose h4 { 
+    color: #f3f4f6; 
+}
+
+.dark .prose p, 
+.dark .prose li, 
+.dark .prose td, 
+.dark .prose th, 
+.dark .prose ol, 
+.dark .prose ul { 
+    color: #d1d5db; 
+}
+
+.dark .prose strong { 
+    color: #e5e7eb; 
+}
+
+.dark .prose a { 
+    color: #93c5fd; 
+}
+
+.dark .prose a:hover { 
+    color: #60a5fa; 
+}
+
+.dark .prose table th { 
+    background-color: #374151 !important; 
+}
+
+.dark .prose table tr:nth-child(even) { 
+    background-color: #1f2937; 
+}
+
+.dark .prose blockquote { 
+    border-left-color: #4b5563; 
+    color: #9ca3af; 
+}
+
+.dark .prose code { 
+    background-color: #374151; 
+    color: #e5e7eb; 
+    padding: 0.1em 0.3em; 
+    border-radius: 0.2em;
+}
+
+.dark .prose hr { 
+    border-color: #374151; 
+}
+
+.dark .bg-yellow-50.border.border-yellow-200 { 
+    background-color: #332b0e; 
+    border-color: #713f12; 
+}
+
+.dark .bg-yellow-50.border.border-yellow-200 p { 
+    color: #fef3c7; 
+}
+
+/* Accessibility */
+.sr-only { 
+    position: absolute; 
+    width: 1px; 
+    height: 1px; 
+    padding: 0; 
+    margin: -1px; 
+    overflow: hidden; 
+    clip: rect(0, 0, 0, 0); 
+    white-space: nowrap; 
+    border: 0; 
+}
+
+/* Modern Dashboard Card Styles */
+.stat-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dark .stat-card {
+    background: #1e293b;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+}
+
+.stat-card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.7;
+}
+
+.stat-card-trend {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stat-card-trend.positive {
+    color: #10b981;
+}
+
+.stat-card-trend.negative {
+    color: #ef4444;
+}
+
+.stat-card-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.dark .stat-card-progress {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-card-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    transition: width 1s ease-out;
+    animation: shimmer 2s infinite;
+}
+
+/* Animations */
+@keyframes shimmer {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { opacity: 0.8; }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.animate-count {
+    animation: countUp 0.6s ease-out;
+}
+
+.animate-shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+/* Icon Background Gradients */
+.icon-bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.icon-bg-green { background: linear-gradient(135deg, #10b981, #059669); }
+.icon-bg-purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.icon-bg-orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.icon-bg-red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.icon-bg-teal { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+
+/* State-Specific Field Visibility */
+.il-specific-field { 
+    display: none; 
+}
+
+.tn-specific-field { 
+    display: none; 
+}
+
+.oh-specific-field { 
+    display: none; 
+}
+
+.ky-specific-field { 
+    display: none; 
+}
+
+/* Form Field Error States */
+.field-error {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.field-success {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Import Button */
+#importCsvBtn { 
+    pointer-events: auto !important; 
+    position: relative; 
+    z-index: 1; 
+}
+
+/* Loading States */
+.loading-state {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading-spinner {
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #3498db;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Chart Container Styles */
+.chart-container {
+    position: relative;
+    height: 400px;
+    margin: 1rem 0;
+}
+
+.chart-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        max-width: none;
+        margin: 1rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-card-value {
+        font-size: 1.5rem;
+    }
+    
+    .chart-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 640px) {
+    .stat-card-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .stat-card-value {
+        font-size: 1.25rem;
+    }
+    
+    .stat-card-label {
+        font-size: 0.75rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    @page { 
+        size: A4 landscape; 
+        margin: 15mm; 
+    }
+    
+    body { 
+        font-family: Arial, sans-serif; 
+        color: #000; 
+        background-color: #fff; 
+        margin: 0; 
+        padding: 0; 
+        -webkit-print-color-adjust: exact !important; 
+        color-adjust: exact !important; 
+    }
+    
+    html.dark body { 
+        background-color: #fff !important; 
+        color: #000 !important; 
+    }
+    
+    html.dark .print-content, 
+    html.dark .print-content * { 
+        color: #000 !important; 
+    }
+    
+    html.dark .print-full-report-table th { 
+        background-color: #f0f0f0 !important; 
+    }
+    
+    body > div:not(#print-content-wrapper), 
+    header, nav, footer, script, style,
+    .mx-auto > div:first-child, 
+    .flex.gap-2.mb-6, 
+    #darkModeToggle,
+    #calculator-tab > div:first-child > div:first-child,
+    #database-tab > div > div:first-child,
+    #payments-tab, #charts-tab, #instructions-tab, #regulations-tab, 
+    #user-management-tab, #database-analysis-tab,
+    #printQuoteBtn, #printFullReportBtn, #importCsvBtn, #csvFileInput, 
+    #refinanceLoanBtn,
+    #perDiemBreakdownContainer:not(.print-active), 
+    #userFullName, 
+    button[onclick="logout()"],
+    .message-area, .modal, #userFormModal, #refinanceModal,
+    #loanStats, #db-summary-stats { 
+        display: none !important; 
+    }
+    
+    #print-content-wrapper { 
+        display: block !important; 
+        font-size: 10pt; 
+        line-height: 1.4; 
+        padding: 0; 
+        max-width: 100%; 
+        margin: 0; 
+    }
+    
+    #print-content-wrapper p { 
+        margin-bottom: 0.5em; 
+        padding: 0; 
+    }
+    
+    .print-content { 
+        margin: 0; 
+        padding: 0; 
+        font-family: 'Times New Roman', Times, serif; 
+        line-height: 1.5; 
+    }
+    
+    .print-letter-body { 
+        text-align: left; 
+    }
+    
+    .print-amounts-table { 
+        margin: 15px 0; 
+        width: 100%; 
+        border-collapse: collapse;  
+    }
+    
+    .print-amounts-table td { 
+        padding: 4px 0;  
+    }
+    
+    .print-amount-label { 
+        width: 60%; 
+    }
+    
+    .print-amount-value { 
+        text-align: right; 
+        width: 40%; 
+    }
+    
+    .print-total-row td { 
+        border-top: 1px solid #000; 
+        font-weight: bold; 
+    }
+    
+    #print-per-diem-breakdown-container.print-active { 
+        display: block !important; 
+        margin-top: 10px; 
+    }
+    
+    #print-per-diem-breakdown { 
+        font-size: 9pt; 
+    }
+    
+    #print-per-diem-breakdown div { 
+        margin-bottom: 2px; 
+    }
+    
+    #print-full-report-table-content { 
+        display: none; 
+        width: 100%; 
+    }
+    
+    #print-full-report-table-content.print-active {  
+        display: block !important; 
+    }
+    
+    .print-full-report-table { 
+        width: 100%; 
+        border-collapse: collapse; 
+        font-size: 8pt; 
+        margin-top: 10px; 
+    }
+    
+    .print-full-report-table th, 
+    .print-full-report-table td { 
+        border: 1px solid #ccc; 
+        padding: 3px 5px; 
+        text-align: left; 
+        word-break: break-word; 
+    }
+    
+    .print-full-report-table th { 
+        background-color: #f0f0f0 !important; 
+        font-weight: bold; 
+    }
+    
+    .print-full-report-table td.text-right { 
+        text-align: right; 
+    }
+    
+    .print-full-report-title { 
+        font-size: 14pt; 
+        font-weight: bold; 
+        text-align: center; 
+        margin-bottom: 10px; 
+    }
+    
+    .print-report-date { 
+        font-size: 9pt; 
+        text-align: right; 
+        margin-bottom: 10px; 
+    }
+    
+    #renewalSchedule:not(.hidden) { 
+        display: block !important; 
+    }
+    
+    #renewalSchedule table { 
+        font-size: 8pt; 
+    }
+}

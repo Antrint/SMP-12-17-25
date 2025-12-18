@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP Advance Funding Database - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/animations.css">
+<script>
+    // Configure Tailwind CSS for class-based dark mode
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                // You can add any Tailwind theme extensions here if needed
+            }
+        }
+    }
+</script>
+</head>
+<body class="bg-gray-100 dark:bg-slate-900 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full space-y-8 p-8 bg-white dark:bg-slate-800 shadow-lg rounded-lg">
+        <div class="text-right mb-4">
+             <button id="darkModeToggle" class="p-2 rounded-md bg-gray-200 hover:bg-gray-300 dark:bg-slate-600 dark:hover:bg-slate-500 dark:text-slate-200 text-gray-700">
+                <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.828 5.657a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM12 19a1 1 0 01-1-1v-1a1 1 0 112 0v1a1 1 0 01-1 1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+            </button>
+        </div>
+        <div>
+            <div class="mx-auto h-12 w-12 flex items-center justify-center bg-blue-600 rounded-full">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                </svg>
+            </div>
+            <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900 dark:text-slate-100">
+                SMP Advance Funding Database
+            </h2>
+            <p class="mt-2 text-center text-sm text-gray-600 dark:text-slate-400">
+                Please sign in to access the loan database
+            </p>
+        </div>
+        
+        <form class="mt-8 space-y-6" id="loginForm">
+            <div class="rounded-md shadow-sm -space-y-px">
+                <div>
+                    <label for="username" class="sr-only">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required 
+                           class="input-animate relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" 
+                           placeholder="Username">
+                </div>
+                <div>
+                    <label for="password" class="sr-only">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required 
+                           class="input-animate relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" 
+                           placeholder="Password">
+                </div>
+            </div>
+
+            <div id="errorMessage" class="hidden text-red-600 text-sm text-center bg-red-50 p-3 rounded"></div>
+
+            <div>
+                <button type="submit" id="loginButton"
+                        class="btn-animate group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                        <svg class="h-5 w-5 text-blue-500 group-hover:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </span>
+                    <span id="loginButtonText">Sign in</span>
+                </button>
+            </div>
+        </form>
+        </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const loginButton = document.getElementById('loginButton');
+            const loginButtonText = document.getElementById('loginButtonText');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            loginButton.disabled = true;
+            loginButton.classList.add('btn-loading');
+            loginButtonText.textContent = 'Signing in...';
+            errorMessage.classList.add('hidden');
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            try {
+                const response = await fetch(window.location.origin + '/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include', // Required for session cookie to be stored
+                    body: JSON.stringify({ username, password }),
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = window.location.origin + '/calculator'; // Redirect to calculator
+                } else {
+                    throw new Error(data.error || 'Login failed');
+                }
+            } catch (error) {
+                errorMessage.textContent = error.message;
+                errorMessage.classList.remove('hidden');
+                errorMessage.classList.add('message-slide-in');
+                
+                // Add shake animation to form inputs
+                document.getElementById('username').classList.add('input-error');
+                document.getElementById('password').classList.add('input-error');
+                
+                setTimeout(() => {
+                    document.getElementById('username').classList.remove('input-error');
+                    document.getElementById('password').classList.remove('input-error');
+                }, 500);
+            } finally {
+                loginButton.disabled = false;
+                loginButton.classList.remove('btn-loading');
+                loginButtonText.textContent = 'Sign in';
+            }
+        });
+
+        document.getElementById('username').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent default form submission if any
+                document.getElementById('password').focus();
+            }
+        });
+
+        document.getElementById('password').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent default form submission if any
+                document.getElementById('loginForm').dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+            }
+        });
+
+        // Dark Mode Logic
+        const THEME_KEY = 'themePreference';
+        const DARK_CLASS = 'dark';
+        let lightIcon;
+        let darkIcon;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.classList.add(DARK_CLASS);
+                if (darkIcon) darkIcon.classList.remove('hidden');
+                if (lightIcon) lightIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove(DARK_CLASS);
+                if (darkIcon) darkIcon.classList.add('hidden');
+                if (lightIcon) lightIcon.classList.remove('hidden');
+            }
+        }
+
+        function getCurrentTheme() {
+            let preferredTheme = localStorage.getItem(THEME_KEY);
+            if (preferredTheme) {
+                return preferredTheme;
+            }
+            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+
+        function initTheme() {
+            const theme = getCurrentTheme();
+            applyTheme(theme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.classList.contains(DARK_CLASS) ? 'dark' : 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+            localStorage.setItem(THEME_KEY, newTheme);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            lightIcon = document.getElementById('theme-toggle-light-icon');
+            darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+            initTheme(); 
+
+            const darkModeButton = document.getElementById('darkModeToggle');
+            if (darkModeButton) {
+                darkModeButton.addEventListener('click', toggleTheme);
+            }
+        });
+    </script>
+</body>
+</html>
